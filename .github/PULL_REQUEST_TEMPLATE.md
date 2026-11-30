@@ -26,7 +26,7 @@ Closes #
 ## Verificação
 
 <!-- OBRIGATÓRIO. Uma linha por item verificado; vira a linha da Matriz de Verificação (SOP DES 007).
-     ID: RU-XXX-NNNN, CORREÇÃO-nn ou NOVO-nn · Situação: Novo / Alterado / Regressão
+     ID: RU-XXX-NNNN, NOVO-<issue>, CORREÇÃO-<issue> ou REGRESSÃO-<issue> · Situação: Novo / Alterado / Regressão
      Método: Teste automatizado / Teste manual / Revisão / Inspeção · Resultado: Conforme / Não conforme -->
 
 | ID | Situação | Método | Critério de aceite | Evidência | Resultado |

@@ -1,6 +1,7 @@
 name: "✨ Requisito / Feature"
-description: "Novo requisito, feature ou melhoria — com análise de risco FMEA integrada"
+description: "Novo requisito, feature ou melhoria"
 title: "[REQ] "
+type: Feature
 labels: ["feature", "triagem-pendente"]
 body:
 
@@ -9,14 +10,17 @@ body:
       value: "## 📋 Identificação do Requisito"
 
   - type: dropdown
-    id: sistema
+    id: produto
     attributes:
-      label: Sistema / Produto
+      label: Produto
       options:
         - "Cloud"
         - "AWM"
-        - "Precision Legacy"
-        - "Outro"
+        - "QCS"
+        - "DOC"
+        - "License"
+        - "Training"
+        - "Global"
     validations:
       required: true
 
@@ -39,14 +43,15 @@ body:
       required: true
 
   - type: dropdown
-    id: tipo_mudanca
+    id: justificativa
     attributes:
-      label: Tipo de Mudança
+      label: Justificativa
+      description: "Vai para o CAP da versão (SOP DES 009)."
       options:
-        - "Nova funcionalidade"
-        - "Melhoria de funcionalidade existente"
-        - "Adequação regulatória / legislação"
-        - "Correção estrutural"
+        - "Erro identificado"
+        - "Necessidade do cliente"
+        - "Melhoria técnica/estratégica"
+        - "Outro"
     validations:
       required: true
 
@@ -60,23 +65,26 @@ body:
 
   - type: markdown
     attributes:
-      value: |
-        > **Nota:** O campo **Versão** é preenchido diretamente no GitHub Projects
-        > (campo *Version*), não neste formulário.
-
-  - type: markdown
-    attributes:
       value: "## 📝 Requisitos e Condições de Aceite"
+
+  - type: input
+    id: requisito_eru
+    attributes:
+      label: Requisito na ERU
+      description: "ID do requisito que esta issue inclui ou altera, ou \"novo\" se ainda não existe na ERU (SOP DES 008)."
+      placeholder: "RU-PCLOUD-0013 / novo"
+    validations:
+      required: true
 
   - type: textarea
     id: requisitos_funcionais
     attributes:
       label: Requisitos Funcionais
-      description: "Liste os requisitos. Alimentam o ERU do produto."
+      description: "Liste os requisitos. Alimentam a ERU do produto."
       placeholder: |
-        - RF01: O sistema deve permitir...
-        - RF02: O sistema deve validar...
-        - RF03: Quando o usuário..., o sistema deve...
+        - O sistema deve permitir...
+        - O sistema deve validar...
+        - Quando o usuário..., o sistema deve...
     validations:
       required: true
 
@@ -84,11 +92,11 @@ body:
     id: criterios_aceite
     attributes:
       label: Critérios de Aceite
-      description: "Como saberemos que o requisito foi atendido?"
+      description: "Como saberemos que o requisito foi atendido? Vira a linha da Matriz de Verificação."
       placeholder: |
-        - [ ] CA01: Ao executar X, o resultado deve ser Y
-        - [ ] CA02: O tempo de resposta não deve exceder Z segundos
-        - [ ] CA03: O log de auditoria deve registrar a ação
+        - [ ] Ao executar X, o resultado deve ser Y
+        - [ ] O tempo de resposta não deve exceder Z segundos
+        - [ ] O log de auditoria deve registrar a ação
     validations:
       required: true
 
@@ -105,49 +113,6 @@ body:
         **Migração de dados necessária:** Sim/Não
     validations:
       required: false
-
-  - type: markdown
-    attributes:
-      value: |
-        ## ⚠️ Análise de Risco — FMEA
-
-        Preencha para cada risco/modo de falha identificado.
-        Escala: **1 (Baixo) a 5 (Muito Alto)**
-
-        **NPR = Possibilidade × Severidade × Detectabilidade**
-
-  - type: textarea
-    id: fmea
-    attributes:
-      label: Tabela FMEA
-      description: "Copie o bloco abaixo para cada risco identificado."
-      placeholder: |
-        ### Risco 1
-        - **Modo de Falha:** [O que pode dar errado?]
-        - **Efeito da Falha:** [Qual o impacto se falhar?]
-        - **Causa Potencial:** [Por que pode falhar?]
-        - **Possibilidade (1-5):** 
-        - **Severidade (1-5):** 
-        - **Classe do Risco:** [Dados/Segurança/Funcional/Usabilidade]
-        - **Controle Existente:** [Controle atual que mitiga]
-        - **Detectabilidade (1-5):** [1=fácil, 5=difícil]
-        - **NPR:** [P × S × D]
-        - **Proposta de Mitigação:** [Ação para reduzir o risco]
-      render: markdown
-    validations:
-      required: true
-
-  - type: dropdown
-    id: risco_geral
-    attributes:
-      label: Classificação Geral de Risco
-      description: "Baseado no maior NPR da FMEA."
-      options:
-        - "🔴 Alto — NPR ≥ 50 ou risco em dados sensíveis/segurança"
-        - "🟡 Médio — NPR entre 20 e 49"
-        - "🟢 Baixo — NPR < 20"
-    validations:
-      required: true
 
   - type: markdown
     attributes:
@@ -172,6 +137,18 @@ body:
       required: true
 
   - type: dropdown
+    id: risco_geral
+    attributes:
+      label: Nível de Risco
+      description: "Estimativa inicial. O impacto em FMEA é respondido na ADR e consolidado no CAP."
+      options:
+        - "🔴 Alto — Afeta dados sensíveis, segurança ou conformidade"
+        - "🟡 Médio — Funcionalidade relevante sem impacto crítico"
+        - "🟢 Baixo — Impacto isolado e controlável"
+    validations:
+      required: true
+
+  - type: dropdown
     id: prioridade
     attributes:
       label: Prioridade
@@ -191,19 +168,12 @@ body:
         - "P — Pequeno (até 1 dia)"
         - "M — Médio (2-5 dias)"
         - "G — Grande (1-2 semanas)"
-        - "GG — Muito Grande (mais de 2 semanas)"
+        - "GG — Muito Grande (mais de 2 semanas) — quebre em sub-issues"
     validations:
       required: true
 
-  - type: textarea
-    id: verificacao
+  - type: markdown
     attributes:
-      label: Resultado da Verificação
-      description: "(Preenchido após desenvolvimento)"
-      placeholder: |
-        **Data da verificação:**
-        **Verificado por:**
-        **Resultado:** Conforme / Não Conforme
-        **Observações:**
-    validations:
-      required: false
+      value: |
+        > A versão alvo é o **Milestone** da issue. A verificação vai na PR (seção "Verificação"),
+        > que forma a Matriz de Verificação da versão (SOP DES 007).

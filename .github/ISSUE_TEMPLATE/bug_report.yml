@@ -1,6 +1,7 @@
 name: "🐛 Bug / Correção"
 description: "Reportar um bug ou solicitar correção"
 title: "[BUG] "
+type: Bug
 labels: ["bug", "triagem-pendente"]
 body:
 
@@ -9,14 +10,17 @@ body:
       value: "## 🐛 Descrição do Bug"
 
   - type: dropdown
-    id: sistema
+    id: produto
     attributes:
-      label: Sistema / Produto
+      label: Produto
       options:
         - "Cloud"
         - "AWM"
-        - "Precision Legacy"
-        - "Outro"
+        - "QCS"
+        - "DOC"
+        - "License"
+        - "Training"
+        - "Global"
     validations:
       required: true
 
@@ -25,6 +29,20 @@ body:
     attributes:
       label: Tópico / Módulo Afetado
       placeholder: "Ex: Módulo de Relatórios, Tela de Login"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: justificativa
+    attributes:
+      label: Justificativa
+      description: "Vai para o CAP da versão (SOP DES 009)."
+      options:
+        - "Erro identificado"
+        - "Necessidade do cliente"
+        - "Melhoria técnica/estratégica"
+        - "Outro"
+      default: 0
     validations:
       required: true
 
@@ -46,6 +64,17 @@ body:
         1. Acessar...
         2. Clicar em...
         3. Observar...
+    validations:
+      required: true
+
+  - type: textarea
+    id: criterios_aceite
+    attributes:
+      label: Critérios de Aceite
+      description: "Como saberemos que está corrigido? Vira a linha da Matriz de Verificação (SOP DES 006 5.1)."
+      placeholder: |
+        - [ ] Ao repetir os passos acima, o sistema deve...
+        - [ ] Regressão: ... continua funcionando
     validations:
       required: true
 
@@ -88,17 +117,9 @@ body:
     id: versao
     attributes:
       label: Versão Onde Foi Identificado
-      placeholder: "v3.2.1"
+      placeholder: "v3.2.1.12345"
     validations:
       required: true
-
-  - type: input
-    id: versao_alvo
-    attributes:
-      label: Versão Alvo para Correção
-      placeholder: "v3.2.2"
-    validations:
-      required: false
 
   - type: input
     id: origem
@@ -125,15 +146,8 @@ body:
     validations:
       required: false
 
-  - type: textarea
-    id: causa_raiz
+  - type: markdown
     attributes:
-      label: Análise de Causa Raiz / Impacto
-      description: "(Preenchido na triagem pelo líder técnico)"
-      placeholder: |
-        **Causa raiz:**
-        **Módulos afetados:**
-        **Risco de regressão:**
-        **Testes necessários:**
-    validations:
-      required: false
+      value: |
+        > A versão alvo é o **Milestone** da issue. A causa raiz e a decisão de correção vão na ADR
+        > (`docs/adrs/`), escrita ao executar a issue (SOP DES 006 5.5).

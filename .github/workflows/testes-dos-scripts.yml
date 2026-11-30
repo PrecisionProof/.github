@@ -1,0 +1,21 @@
+name: testes-dos-scripts
+
+on:
+  pull_request:
+    paths: ["scripts/**", ".github/PULL_REQUEST_TEMPLATE.md"]
+  push:
+    branches: [dev]
+    paths: ["scripts/**", ".github/PULL_REQUEST_TEMPLATE.md"]
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/pr-rastreavel.test.js

@@ -1,0 +1,6 @@
+{
+  "name": "PR rastreável (SOP DES 006)",
+  "description": "Recusa PR sem issue ligada, sem ADR, sem requisitos afetados, sem verificação ou com atribuição de autoria a IA.",
+  "iconName": "octicon checklist",
+  "categories": ["automation"]
+}

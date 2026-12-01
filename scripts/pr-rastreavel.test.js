@@ -4,7 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { avaliarPr, secaoPreenchida, adrsCitadas } = require('./pr-rastreavel');
 
-const modeloDePr = fs.readFileSync(path.join(__dirname, '..', '.github', 'PULL_REQUEST_TEMPLATE.md'), 'utf8');
+const modeloDePr = fs
+  .readFileSync(path.join(__dirname, '..', '.github', 'PULL_REQUEST_TEMPLATE.md'), 'utf8')
+  .replace(/\r\n/g, '\n');
 
 const prPreenchida = modeloDePr
   .replace(

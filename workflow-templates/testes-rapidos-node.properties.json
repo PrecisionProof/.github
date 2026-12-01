@@ -1,0 +1,6 @@
+{
+  "name": "Testes rápidos — Node (padrão pp-dev)",
+  "description": "Suíte rápida em toda PR fora de rascunho, no Linux do GitHub. Troque o comando pelo da seção pp-dev do CLAUDE.md.",
+  "iconName": "octicon beaker",
+  "categories": ["JavaScript", "TypeScript"]
+}

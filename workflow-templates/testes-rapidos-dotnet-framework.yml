@@ -1,0 +1,19 @@
+name: testes-rapidos
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore: ["docs/**", "**/*.md"]
+
+concurrency:
+  group: testes-rapidos-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  testes-rapidos:
+    if: ${{ !github.event.pull_request.draft }}
+    uses: PrecisionProof/.github/.github/workflows/testes-dotnet-framework.yml@dev
+    with:
+      solucao: "Solucao.sln"
+      dlls-de-teste: "Testes/bin/x64/Debug/net48/Testes.dll"
+      filtro: "TestCategory!=Integration"

@@ -1,0 +1,6 @@
+{
+  "name": "Release na tag (padrão pp-dev)",
+  "description": "Na tag vX.Y.Z.lote, cria o Release como pré-lançamento com notas geradas e o link da issue de versão (CAP).",
+  "iconName": "octicon tag",
+  "categories": ["automation"]
+}

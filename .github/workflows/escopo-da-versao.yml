@@ -1,0 +1,25 @@
+name: escopo-da-versao
+
+on:
+  workflow_call:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  escopo-da-versao:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: PrecisionProof/.github
+          ref: dev
+          path: .pp-org
+          sparse-checkout: scripts
+
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const registrarAlteracaoDeEscopo = require('./.pp-org/scripts/escopo-da-versao.js');
+            await registrarAlteracaoDeEscopo({ github, context, core });

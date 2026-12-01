@@ -1,0 +1,6 @@
+{
+  "name": "Escopo da versão (padrão pp-dev)",
+  "description": "Registra na issue de versão (CAP, seção 6) toda issue que entra no Milestone depois da abertura da versão.",
+  "iconName": "octicon milestone",
+  "categories": ["automation"]
+}

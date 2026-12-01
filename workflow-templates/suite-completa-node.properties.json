@@ -1,0 +1,6 @@
+{
+  "name": "Suíte completa — Node (padrão pp-dev)",
+  "description": "Suíte completa na PR para release/* e na tag da build candidata (linha REGRESSÃO da Matriz de Verificação). Pode subir Postgres e Redis.",
+  "iconName": "octicon beaker",
+  "categories": ["JavaScript", "TypeScript"]
+}

@@ -1,0 +1,64 @@
+name: testes-node
+
+on:
+  workflow_call:
+    inputs:
+      comando:
+        description: "Comando de teste, rodado a partir da raiz do repo (ex.: cd server && npm ci && npm test)"
+        type: string
+        required: true
+      node-version:
+        type: string
+        default: "22"
+      postgres-redis:
+        description: "Sobe Postgres 16 e Redis 7 como serviços do job (PGHOST, PGUSER, PGPASSWORD, REDIS_URL)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    if: ${{ !inputs.postgres-redis }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+          cache-dependency-path: "**/package-lock.json"
+      - name: Testes
+        run: ${{ inputs.comando }}
+
+  testes-com-postgres-redis:
+    if: ${{ inputs.postgres-redis }}
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      REDIS_URL: redis://localhost:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+          cache-dependency-path: "**/package-lock.json"
+      - name: Testes
+        run: ${{ inputs.comando }}

@@ -1,0 +1,62 @@
+name: testes-dotnet-framework
+
+on:
+  workflow_call:
+    inputs:
+      solucao:
+        description: "Arquivo .sln"
+        type: string
+        required: true
+      configuracao:
+        type: string
+        default: Debug
+      plataforma-da-solucao:
+        type: string
+        default: Any CPU
+      dlls-de-teste:
+        description: "DLLs de teste separadas por espaço, relativas à raiz do repo"
+        type: string
+        required: true
+      plataforma-dos-testes:
+        type: string
+        default: x64
+      filtro:
+        description: "Valor do /TestCaseFilter (vazio = todos os testes)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - uses: nuget/setup-nuget@v2
+      - name: Restaurar pacotes
+        run: nuget restore "${{ inputs.solucao }}"
+      - name: Compilar
+        run: msbuild "${{ inputs.solucao }}" /m /p:Configuration=${{ inputs.configuracao }} "/p:Platform=${{ inputs.plataforma-da-solucao }}"
+      - name: Testes
+        shell: pwsh
+        env:
+          DLLS: ${{ inputs.dlls-de-teste }}
+          FILTRO: ${{ inputs.filtro }}
+          PLATAFORMA: ${{ inputs.plataforma-dos-testes }}
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vstest = & $vswhere -latest -products * -find "**\TestPlatform\vstest.console.exe" | Select-Object -First 1
+          if (-not $vstest) { throw "vstest.console.exe não encontrado no runner" }
+          $argumentos = @($env:DLLS -split '\s+' | Where-Object { $_ }) + "/Platform:$env:PLATAFORMA" + "/Logger:trx"
+          if ($env:FILTRO) { $argumentos += "/TestCaseFilter:$env:FILTRO" }
+          & $vstest @argumentos
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Guardar resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultado-dos-testes
+          path: "**/TestResults/*.trx"
+          if-no-files-found: ignore

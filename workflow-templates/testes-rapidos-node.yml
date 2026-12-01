@@ -1,0 +1,17 @@
+name: testes-rapidos
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore: ["docs/**", "**/*.md"]
+
+concurrency:
+  group: testes-rapidos-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  testes-rapidos:
+    if: ${{ !github.event.pull_request.draft }}
+    uses: PrecisionProof/.github/.github/workflows/testes-node.yml@dev
+    with:
+      comando: "npm ci && npm test"

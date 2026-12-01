@@ -1,0 +1,14 @@
+name: suite-completa
+
+on:
+  pull_request:
+    branches: ["release/**"]
+  push:
+    tags: ["v*"]
+
+jobs:
+  suite-completa:
+    uses: PrecisionProof/.github/.github/workflows/testes-node.yml@dev
+    with:
+      comando: "npm ci && npm test"
+      postgres-redis: false

@@ -1,0 +1,6 @@
+{
+  "name": "Testes rápidos — .NET Framework (padrão pp-dev)",
+  "description": "Suíte rápida em toda PR fora de rascunho, no Windows do GitHub (MSBuild + vstest). Ajuste solução, DLLs e filtro conforme a seção pp-dev.",
+  "iconName": "octicon beaker",
+  "categories": ["C#"]
+}

@@ -1,0 +1,9 @@
+name: release-na-tag
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  release-na-tag:
+    uses: PrecisionProof/.github/.github/workflows/release-na-tag.yml@dev

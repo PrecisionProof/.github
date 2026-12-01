@@ -1,0 +1,9 @@
+name: escopo-da-versao
+
+on:
+  issues:
+    types: [milestoned]
+
+jobs:
+  escopo-da-versao:
+    uses: PrecisionProof/.github/.github/workflows/escopo-da-versao.yml@dev

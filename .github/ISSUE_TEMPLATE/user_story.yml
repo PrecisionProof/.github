@@ -1,6 +1,7 @@
 name: "📖 História de Usuário (User Story)"
 description: "Criar uma nova história de usuário focada no valor de negócio e na perspectiva do cliente"
 title: "[US] "
+type: User Story
 labels: ["user-story", "triagem-pendente"]
 body:
 
@@ -9,14 +10,17 @@ body:
       value: "## 📖 Descrição da História de Usuário"
 
   - type: dropdown
-    id: sistema
+    id: produto
     attributes:
-      label: Sistema / Produto
+      label: Produto
       options:
         - "Cloud"
         - "AWM"
-        - "Precision Legacy"
-        - "Outro"
+        - "QCS"
+        - "DOC"
+        - "License"
+        - "Training"
+        - "Global"
     validations:
       required: true
 
@@ -29,6 +33,29 @@ body:
         **Como** [tipo de usuário / persona]
         **Quero** [realizar uma ação / ter uma funcionalidade]
         **Para que** [eu obtenha um valor / benefício]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: justificativa
+    attributes:
+      label: Justificativa
+      description: "Vai para o CAP da versão (SOP DES 009)."
+      options:
+        - "Erro identificado"
+        - "Necessidade do cliente"
+        - "Melhoria técnica/estratégica"
+        - "Outro"
+    validations:
+      required: true
+
+  - type: textarea
+    id: criterios_aceite
+    attributes:
+      label: Critérios de Aceite
+      description: "Quando a história está pronta? Exigido pelo SOP DES 006 5.1."
+      placeholder: |
+        - [ ] Dado que [contexto], quando [ação], então [resultado esperado]
     validations:
       required: true
 

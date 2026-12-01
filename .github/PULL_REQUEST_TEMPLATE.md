@@ -3,37 +3,39 @@
 <!-- Descreva de forma objetiva o que este PR faz -->
 
 
-## Issues Relacionadas
+## Issue
 
-<!-- OBRIGATÓRIO: vincule as issues que este PR resolve -->
-<!-- Use "Closes #XX" para fechar automaticamente ao merge -->
+<!-- OBRIGATÓRIO (SOP DES 006 5.3). "Closes #XX" fecha a issue no merge. -->
 
 Closes #
 
-## Tipo de Mudança
+## ADR
 
-- [ ] 🐛 Correção de bug
-- [ ] ✨ Nova funcionalidade / Requisito
-- [ ] 🔧 Refatoração / Tarefa técnica
-- [ ] 📝 Documentação
-- [ ] ⚡ Melhoria de performance
+<!-- OBRIGATÓRIO (SOP DES 006 5.5): toda issue executada tem ao menos uma ADR em docs/adrs/. -->
 
-## Locais de Atenção
+- docs/adrs/
 
-<!-- Aponte arquivos, módulos ou trechos que merecem atenção especial do reviewer -->
-<!-- Ex: "A lógica de cálculo em `services/pricing.js` mudou significativamente" -->
+## Requisitos afetados
 
+<!-- OBRIGATÓRIO. Uma linha por requisito; ou "Nenhum — <justificativa>". Vai para o CAP. -->
 
-## Decisões Tomadas
+| Requisito | Incluído / Alterado / Removido | Resumo |
+|---|---|---|
+|  |  |  |
 
-<!-- Registre decisões técnicas relevantes e o porquê -->
-<!-- Ex: "Optei por cache em memória em vez de Redis porque o volume não justifica" -->
+## Verificação
 
+<!-- OBRIGATÓRIO. Uma linha por item verificado; vira a linha da Matriz de Verificação (SOP DES 007).
+     ID: RU-XXX-NNNN, NOVO-<issue>, CORREÇÃO-<issue> ou REGRESSÃO-<issue> · Situação: Novo / Alterado / Regressão
+     Método: Teste automatizado / Teste manual / Revisão / Inspeção · Resultado: Conforme / Não conforme -->
+
+| ID | Situação | Método | Critério de aceite | Evidência | Resultado |
+|---|---|---|---|---|---|
+|  |  |  |  |  |  |
 
 ## Como Funciona
 
 <!-- Explique o funcionamento da mudança para quem vai revisar -->
-<!-- Pode incluir fluxo, antes/depois, diagrama, etc. -->
 
 
 ## Como Testar
@@ -44,15 +46,15 @@ Closes #
 2. 
 3. 
 
+## Locais de Atenção
+
+<!-- Arquivos, módulos ou trechos que merecem atenção especial do reviewer -->
+
+
 ## Checklist
 
 - [ ] Código segue os padrões do projeto
 - [ ] Testes adicionados/atualizados
 - [ ] Sem quebra de funcionalidades existentes (regressão)
 - [ ] Documentação atualizada (se aplicável)
-- [ ] Issue(s) referenciada(s) com `Closes #XX`
-
-## Screenshots / Evidências
-
-<!-- Se houver mudança visual ou resultado de teste relevante, cole aqui -->
-
+- [ ] Sem atribuição de autoria a ferramentas de IA nos commits e neste PR

@@ -1,0 +1,9 @@
+name: pr-rastreavel
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+jobs:
+  pr-rastreavel:
+    uses: PrecisionProof/.github/.github/workflows/pr-rastreavel.yml@dev

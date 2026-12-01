@@ -5,15 +5,17 @@ labels: ["tech-debt", "triagem-pendente"]
 body:
 
   - type: dropdown
-    id: sistema
+    id: produto
     attributes:
-      label: Sistema / Produto
+      label: Produto
       options:
         - "Cloud"
         - "AWM"
-        - "Precision Legacy"
-        - "Infra / CI-CD"
-        - "Outro"
+        - "QCS"
+        - "DOC"
+        - "License"
+        - "Training"
+        - "Global"
     validations:
       required: true
 
@@ -41,6 +43,31 @@ body:
       required: true
 
   - type: dropdown
+    id: justificativa
+    attributes:
+      label: Justificativa
+      description: "Vai para o CAP da versão (SOP DES 009)."
+      options:
+        - "Erro identificado"
+        - "Necessidade do cliente"
+        - "Melhoria técnica/estratégica"
+        - "Outro"
+      default: 2
+    validations:
+      required: true
+
+  - type: textarea
+    id: criterios_aceite
+    attributes:
+      label: Critérios de Aceite
+      description: "Como saberemos que a tarefa está pronta? Exigido pelo SOP DES 006 5.1."
+      placeholder: |
+        - [ ] ...
+        - [ ] Regressão: ... continua funcionando
+    validations:
+      required: true
+
+  - type: dropdown
     id: risco
     attributes:
       label: Nível de Risco
@@ -61,11 +88,3 @@ body:
         - "Nenhum — Puramente interno"
     validations:
       required: true
-
-  - type: input
-    id: versao_alvo
-    attributes:
-      label: Versão Alvo
-      placeholder: "v4.0.0"
-    validations:
-      required: false

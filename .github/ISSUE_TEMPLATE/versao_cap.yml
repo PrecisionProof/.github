@@ -1,0 +1,145 @@
+name: "📦 Versão (CAP)"
+description: "Abrir uma versão nova: vira o CAP da versão (SOP DES 009)"
+title: "[VERSÃO] <Produto> X.Y.Z"
+labels: ["versao"]
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        Uma issue de versão por produto novo ou versão nova. Ligue-a ao **Milestone** da versão:
+        as issues desse Milestone formam a descrição e a verificação do CAP.
+        O nº do CAP e o nº do CM são preenchidos pela Qualidade no formulário impresso.
+
+  - type: markdown
+    attributes:
+      value: "## 1. Abertura"
+
+  - type: dropdown
+    id: produto
+    attributes:
+      label: Produto
+      options:
+        - "Cloud"
+        - "AWM"
+        - "QCS"
+        - "DOC"
+        - "License"
+        - "Training"
+    validations:
+      required: true
+
+  - type: input
+    id: versao_prevista
+    attributes:
+      label: Versão prevista
+      placeholder: "2.7.1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: urgencia
+    attributes:
+      label: Urgência
+      options:
+        - "Alta"
+        - "Média"
+        - "Baixa"
+    validations:
+      required: true
+
+  - type: input
+    id: prazo
+    attributes:
+      label: Prazo
+      description: "Formato: YYYY-MM-DD. Use também como data do Milestone."
+      placeholder: "2026-12-15"
+    validations:
+      required: false
+
+  - type: markdown
+    attributes:
+      value: "## 2. Descrição da alteração"
+
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo
+      options:
+        - "Produto novo"
+        - "Alteração de produto existente"
+        - "Correção de versão liberada"
+    validations:
+      required: true
+
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descrição
+      description: "O que será alterado e quais partes do produto são afetadas. As issues do Milestone completam a lista."
+    validations:
+      required: true
+
+  - type: input
+    id: eru
+    attributes:
+      label: ERU de referência
+      description: "Código e nova revisão, ou \"Nenhum requisito alterado\" (SOP DES 008)."
+      placeholder: "ERU-PCLOUD-001 rev. 2.0 / Nenhum requisito alterado"
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: "## 3. Avaliação de impacto"
+
+  - type: textarea
+    id: impacto
+    attributes:
+      label: Avaliação de impacto
+      description: "Sim/Não e comentário para cada aspecto. A Qualidade participa e classifica o risco no formulário."
+      value: |
+        | Aspecto | Impacto? | Comentário |
+        |---|---|---|
+        | Escopo e requisitos | Não | |
+        | Prazo e cronograma | Não | |
+        | Custo e recursos | Não | |
+        | Qualidade e desempenho do produto | Não | |
+        | Riscos (análise formal SOP QLD 031? código da AR) | Não | |
+        | Dependências com outras atividades ou entregas | Não | |
+        | Documentação técnica, manuais e treinamento | Não | |
+        | Comunicação a clientes / partes interessadas | Não | |
+    validations:
+      required: true
+
+  - type: dropdown
+    id: escopo_validacao
+    attributes:
+      label: Escopo da validação (SOP QLD 009)
+      options:
+        - "Completa"
+        - "Parcial"
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: "## 4. Planejamento"
+
+  - type: textarea
+    id: criterios_testes
+    attributes:
+      label: Critérios de aceite e testes previstos
+      description: "Resumo. O detalhe fica na Matriz de Verificação, formada pela seção \"Verificação\" de cada PR."
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ## 6. Alterações de escopo
+        Issues que entrarem no Milestone depois da abertura são anotadas aqui em comentários, com data.
+
+        ## 7. Encerramento
+        Preenchido ao liberar a versão: tag, nº da Matriz de Verificação, nº do relatório de validação,
+        release notes, documentação e comunicação.

@@ -6,4 +6,8 @@ on:
 
 jobs:
   pr-rastreavel:
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
     uses: PrecisionProof/.github/.github/workflows/pr-rastreavel.yml@dev

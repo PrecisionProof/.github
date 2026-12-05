@@ -6,4 +6,7 @@ on:
 
 jobs:
   release-na-tag:
+    permissions:
+      contents: write
+      issues: read
     uses: PrecisionProof/.github/.github/workflows/release-na-tag.yml@dev

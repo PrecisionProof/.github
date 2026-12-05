@@ -6,4 +6,7 @@ on:
 
 jobs:
   escopo-da-versao:
+    permissions:
+      issues: write
+      contents: read
     uses: PrecisionProof/.github/.github/workflows/escopo-da-versao.yml@dev
